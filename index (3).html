@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinex Ventures - Industrial Sewing Machines Sale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #007bff;
+            /* Blue Header */
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Site Title Styling */
+        header h1 {
+            font-size: 1.8em;
+            margin: 0;
+            font-weight: 900;
+        }
+
+        /* Search Bar Styling */
+        .search-bar-container {
+            display: flex;
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1em;
+            outline: none;
+        }
+
+        #search-button {
+            background-color: #ffd700;
+            /* Yellow search button */
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- MAIN LAYOUT (Sidebar + Content) --- */
+        .main-content-wrapper {
+            display: flex;
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 15px;
+            gap: 25px;
+        }
+
+        .sidebar {
+            width: 250px;
+            /* Wider sidebar for categories */
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border-radius: 8px;
+            height: fit-content;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .categories-header {
+            background-color: #ffd700;
+            /* Yellow header */
+            color: #333;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1em;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .category-list {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+        }
+
+        .category-list li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #444;
+            transition: background-color 0.2s;
+            font-size: 0.95em;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero-banner {
+            background-color: #0056b3;
+            color: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            min-height: 200px;
+            padding-left: 50px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-banner h2 {
+            font-size: 2.5em;
+            margin-top: 0;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            background-color: #ffd700;
+            color: #333;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-listing {
+            flex-grow: 1;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding-top: 10px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card h3 {
+            font-size: 1.1em;
+            margin: 10px 0 5px 0;
+        }
+
+        /* Refined Image Placeholders */
+        .product-card-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            font-weight: 700;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Specific Placeholder Styles for each machine */
+        .img-industrial {
+            background-image: linear-gradient(135deg, #2b3042 0%, #4f5b7d 100%);
+        }
+
+        .img-overlock {
+            background-image: linear-gradient(to right, #20936c, #00b44d);
+        }
+
+        .img-monogram {
+            background-image: linear-gradient(to top, #753a88, #cc2b5e);
+        }
+
+        .img-zigzag {
+            background-image: linear-gradient(to bottom, #ff9900, #ff5e62);
+        }
+
+
+        .product-card .price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #28a745;
+            margin: 5px 0 10px 0;
+        }
+
+        .product-card .description {
+            font-size: 0.8em;
+            color: #666;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        /* --- PRODUCT DETAIL VIEW --- */
+        .product-detail-view-style {
+            display: flex;
+            gap: 40px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        /* (The rest of the detail and order form styles are integrated into the JS function's inline styles for simplicity) */
+
+        /* --- MODAL STYLES --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Tinex Ventures</h1>
+
+        <div class="search-bar-container">
+            <input type="text" id="search-input" placeholder="Search for Industrial, Overlock, or Monogram machines...">
+            <button id="search-button" onclick="performSearch()">Search</button>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Machines</a></li>
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#" onclick="openModal(); return false;">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content-wrapper">
+        <aside class="sidebar">
+            <div class="categories-header">
+                Categories
+            </div>
+            <ul class="category-list">
+                <li><a href="#" onclick="alert('Filtering by Industrial...'); return false;">Industrial Lockstitch</a>
+                </li>
+                <li><a href="#" onclick="alert('Filtering by Overlocking...'); return false;">Overlocking Machines</a>
+                </li>
+                <li><a href="#" onclick="alert('Filtering by Embroidery...'); return false;">Embroidery Machines</a>
+                </li>
+                <li><a href="#" onclick="alert('Filtering by Zig-Zag...'); return false;">Zig-Zag Machines</a></li>
+                <li><a href="#" onclick="alert('Filtering by Heavy-Duty...'); return false;">Heavy-Duty Models</a></li>
+            </ul>
+        </aside>
+
+        <main class="product-listing">
+            <section class="hero-banner">
+                <div class="banner-text">
+                    <h2>SEWING MACHINES SALE!</h2>
+                    <p>Upgrade your workshop with our energy-saving, high-speed industrial machines. Limited stock!</p>
+                    <a href="#products" class="shop-now-btn">Shop Now</a>
+                </div>
+            </section>
+
+            <h2 id="products">Featured Sewing Machines</h2>
+
+            <div class="product-grid">
+                <div onclick="showProduct('Industrial Sewing Machine', '370000', 'Heavy-duty machine with 50 built-in stitches for serious crafters.')"
+                    class="product-card">
+                    <div class="product-card-image img-industrial"><img src="OIP (1).webp" alt=""></div>
+                    <h3>INDUSTRIAL SEWING MACHINE</h3>
+                    <p class="price">₦370,000</p>
+                    <p class="description">Heavy-duty machine with 50 built-in stitches for serious crafters.</p>
+                </div>
+
+
+
+
+
+
+
+
+
+
+                <div onclick="showProduct('Overlock Sewing Machine', '385999', 'Perfect for beginners, easy to thread and operate.')"
+                    class="product-card">
+                    <div class="product-card-image img-overlock"><img src="OIP (2).webp" alt=""></div>
+                    <h3>Overlock Sewing Machine</h3>
+                    <p class="price">₦385,999</p>
+                    <p class="description">Perfect for beginners, easy to thread and operate.</p>
+                </div>
+
+
+                <div onclick="showProduct('Overlock Sewing Machine', '385999', 'Perfect for beginners, easy to thread and operate.')"
+                    class="product-card">
+                    <div class="product-card-image img-overlock"><img src="OIP (11).webp" alt=""></div>
+                    <h3>Manaual Sewing Machine</h3>
+                    <p class="price">₦180,999</p>
+                    <p class="description">Perfect for beginners, easy to thread and operate.</p>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div onclick="showProduct('Monogram Machine', '6000000', 'High-precision embroidery for custom work.')"
+                    class="product-card">
+                    <div class="product-card-image img-monogram"><img src="OIP (3).webp" alt=""></div>
+                    <h3>Monogram Machine</h3>
+                    <p class="price">₦6,000,000</p>
+                    <p class="description">High-precision embroidery for custom work.</p>
+                </div>
+
+                <div onclick="showProduct('Zigzag Sewing Machine', '160000', 'Portable and lightweight, great for small repairs and on-the-go projects.')"
+                    class="product-card">
+                    <div class="product-card-image img-zigzag"><img src="OIF.webp" alt=""></div>
+                    <h3>Zigzag Sewing Machine</h3>
+                    <p class="price">₦160,000</p>
+                    <p class="description">Portable and lightweight, great for small repairs and on-the-go projects.
+                    </p>
+                </div>
+
+            </div>
+
+            <br><br>
+            <h2 id="product-detail-heading" style="display: none; padding-left: 10px;">Product Details</h2>
+            <section id="product-detail-view"></section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Tinex Ventures. Location: 252 Agege Motor Road, Mushin, Lagos, Nigeria.</p>
+    </footer>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="contact-info-block">
+                <h2>Contact Tinex Ventures</h2>
+                <p>We are ready to assist you with sales inquiries, technical support, or machine demonstrations.</p>
+
+                <h3 style="color: #007bff; border-bottom: 2px solid #eee; padding-bottom: 5px;">📍 Our Location</h3>
+                <p><strong>252 Agege Motor Road, Mushin, Lagos, Nigeria</strong></p>
+
+                <h3 style="color: #007bff; border-bottom: 2px solid #eee; padding-bottom: 5px;">📞 Call and WhatsApp
+                </h3>
+                <p><strong>Call/WhatsApp:</strong> <a href="tel:+2348025917580" style="color: #28a745;">08025917580</a>
+                </p>
+
+                <h3 style="color: #007bff; border-bottom: 2px solid #eee; padding-bottom: 5px;">📧 Email Us</h3>
+                <p><strong>Email:</strong> <a href="mailto:info@tinexventures.com"
+                        style="color: #007bff;">info@tinexventures.com</a></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- UTILITY FUNCTIONS ---
+        function formatNaira(number) {
+            return '₦' + new Intl.NumberFormat('en-US', { minimumFractionDigits: 0 }).format(number);
+        }
+
+        function updateTotal(unitPrice) {
+            const quantityInput = document.getElementById('quantity');
+            const finalTotalElement = document.getElementById('final-total');
+
+            let quantity = parseInt(quantityInput.value);
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                quantityInput.value = 1;
+            }
+
+            const total = unitPrice * quantity;
+            finalTotalElement.textContent = formatNaira(total);
+        }
+
+        function sendWhatsAppOrder(productName, unitPrice) {
+            const quantityInput = document.getElementById('quantity');
+            const quantity = parseInt(quantityInput.value);
+            const total = unitPrice * quantity;
+            const totalFormatted = formatNaira(total);
+            const whatsappNumber = '2348025917580';
+
+            const message = `
+Hello Tinex Ventures,
+I would like to place an order for the following:
+
+* Product: ${productName}
+* Quantity: ${quantity}
+* Total Price: ${totalFormatted}
+    
+Please confirm availability and shipping/pickup details. Thank you!
+`;
+            const urlEncodedMessage = encodeURIComponent(message.trim());
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${urlEncodedMessage}`;
+
+            window.open(whatsappURL, '_blank');
+        }
+
+        // --- DYNAMIC PRODUCT DETAIL VIEW FUNCTION ---
+        function showProduct(name, priceStr, description) {
+            const unitPrice = parseFloat(priceStr);
+            const unitPriceFormatted = formatNaira(unitPrice);
+            const detailContainer = document.getElementById('product-detail-view');
+            const detailHeading = document.getElementById('product-detail-heading');
+
+            detailHeading.style.display = 'block';
+
+            detailContainer.innerHTML = `
+                <div class="product-detail-view-style">
+                    <div style="flex: 1.5; text-align: center;">
+                        <div class="product-card-image ${name.toLowerCase().includes('industrial') ? 'img-industrial' : name.toLowerCase().includes('overlock') ? 'img-overlock' : name.toLowerCase().includes('monogram') ? 'img-monogram' : 'img-zigzag'}" style="height: 350px; font-size: 1.5em;">
+                            ${name}
+                        </div>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 10px; font-style: italic;">${description}</p>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h2 style="font-weight: 700; color: #007bff; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0;">${name}</h2>
+                        
+                        <div class="specs">
+                            <h3 style="color: #333;">Key Specifications</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="background: #f1f1f1; padding: 8px 15px; margin-bottom: 5px; border-left: 4px solid #007bff;">**Model:** Tinex ${name.split(' ')[0]} Pro</li>
+                                <li style="background: #f1f1f1; padding: 8px 15px; margin-bottom: 5px; border-left: 4px solid #007bff;">**Stitch Type:** Industrial Grade</li>
+                                <li style="background: #f1f1f1; padding: 8px 15px; margin-bottom: 5px; border-left: 4px solid #007bff;">**Power:** ${unitPrice > 500000 ? 'Heavy-Duty Clutch Motor' : 'Portable Servo Motor'}</li>
+                                <li style="background: #f1f1f1; padding: 8px 15px; margin-bottom: 5px; border-left: 4px solid #007bff;">**Warranty:** 2-Year Full Coverage</li>
+                            </ul>
+                        </div>
+                        
+                        <p style="font-size: 1.6em; font-weight: 500; margin: 15px 0; color: #28a745;">
+                            Unit Price: <span id="unit-price-display">${unitPriceFormatted}</span>
+                        </p>
+
+                        <div class="order-form" style="margin-top: 30px; padding: 20px; border: 1px dashed #ccc; border-radius: 5px;">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" value="1" min="1" onchange="updateTotal(${unitPrice})" style="padding: 8px; width: 80px; margin-right: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                            
+                            <p class="total-price-display">
+                                <strong>TOTAL:</strong> <span id="final-total">${unitPriceFormatted}</span>
+                            </p>
+
+                            <button id="whatsapp-order-btn" onclick="sendWhatsAppOrder('${name}', ${unitPrice})" style="width: 100%; background-color: #25d366; color: white; padding: 15px; border: none; border-radius: 5px; font-size: 1.1em; font-weight: bold; cursor: pointer; margin-top: 15px;">
+                                🛒 Order via WhatsApp Now!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            detailContainer.scrollIntoView({ behavior: 'smooth' });
+            updateTotal(unitPrice);
+        }
+
+        // --- SEARCH FUNCTIONALITY ---
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const productCards = document.querySelectorAll('.product-grid .product-card');
+
+            if (query === "") {
+                productCards.forEach(card => card.style.display = 'block');
+                alert("Please enter a search term.");
+                return;
+            }
+
+            let resultsFound = false;
+            productCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('.description').textContent.toLowerCase();
+
+                if (title.includes(query) || description.includes(query)) {
+                    card.style.display = 'block';
+                    resultsFound = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (!resultsFound) {
+                alert(`No products found matching "${query}". Showing all products.`);
+                productCards.forEach(card => card.style.display = 'block'); // Show all again if search fails
+            }
+        }
+
+        // --- MODAL (POP-UP) CONTROL ---
+        const modal = document.getElementById('contactModal');
+
+        function openModal() {
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>
